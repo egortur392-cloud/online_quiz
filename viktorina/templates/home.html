@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Головна — QuizZone{% endblock %}
+{% block content %}
+<section class="hero">
+    <div><p class="eyebrow">ПЕРЕВІР СВОЇ ЗНАННЯ</p><h1>Навчайся, грай<br>та змагайся!</h1>
+    <p class="muted">Створюй власні вікторини або проходь цікаві завдання інших користувачів.</p>
+    <a class="button" href="{% url 'quiz_create' %}">Створити вікторину</a></div>
+    <div class="hero-art">?</div>
+</section>
+<form class="search" method="get"><input name="q" value="{{ search }}" placeholder="Знайти вікторину..."><button class="button">Пошук</button></form>
+<h2>Популярні вікторини</h2>
+<div class="cards">
+{% for quiz in popular %}
+    <article class="card"><span class="tag">Популярна</span><h3>{{ quiz.title }}</h3><p>{{ quiz.description|truncatewords:18 }}</p><small>{{ quiz.question_count }} запитань · {{ quiz.total_plays }} проходжень</small><a class="text-link" href="{% url 'quiz_detail' quiz.pk %}">Переглянути →</a></article>
+{% empty %}<p>Поки що вікторин немає. Створи першу!</p>{% endfor %}
+</div>
+<h2>Усі вікторини</h2>
+<div class="cards">
+{% for quiz in quizzes %}
+    <article class="card"><h3>{{ quiz.title }}</h3><p>{{ quiz.description|truncatewords:20 }}</p><small>Автор: {{ quiz.author.username }} · {{ quiz.question_count }} запитань</small><a class="text-link" href="{% url 'quiz_detail' quiz.pk %}">Відкрити →</a></article>
+{% empty %}<p>За твоїм запитом нічого не знайдено.</p>{% endfor %}
+</div>
+{% endblock %}

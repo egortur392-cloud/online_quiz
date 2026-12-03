@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}<div class="form-card wide"><h1>Додати запитання</h1><p>Вікторина: {{ quiz.title }}</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+{{ form.as_p }}<h3>Варіанти відповідей</h3>
+{% for af in answer_forms %}<div class="answer-row">{{ af.as_p }}</div>{% endfor %}
+<button class="button">Додати запитання</button></form></div>{% endblock %}

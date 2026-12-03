@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<div class="result-card"><p class="eyebrow">РЕЗУЛЬТАТ</p><h1>{{ attempt.quiz.title }}</h1><div class="score">{{ attempt.score }} / {{ attempt.total }}</div><p>Правильних відповідей: {{ attempt.score }} із {{ attempt.total }}</p><a class="button" href="{% url 'leaderboard' attempt.quiz.pk %}">Переглянути рейтинг</a> <a class="button secondary" href="{% url 'home' %}">На головну</a></div>{% endblock %}

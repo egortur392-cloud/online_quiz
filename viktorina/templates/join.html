@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<div class="form-card"><h1>Приєднатися до вікторини</h1><p>Введи шестизначний код запрошення.</p><form method="post">{% csrf_token %}<label for="code">Код вікторини</label><input id="code" name="code" maxlength="6" required placeholder="ABC123"><button class="button">Знайти вікторину</button></form></div>{% endblock %}
