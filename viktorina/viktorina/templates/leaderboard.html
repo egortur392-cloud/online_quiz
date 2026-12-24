@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<h1>Рейтинг: {{ quiz.title }}</h1><div class="table-wrap"><table><tr><th>Місце</th><th>Учасник</th><th>Результат</th></tr>{% for a in attempts %}<tr><td>{{ forloop.counter }}</td><td>{{ a.user.username }}</td><td>{{ a.score }} / {{ a.total }}</td></tr>{% empty %}<tr><td colspan="3">Результатів поки немає.</td></tr>{% endfor %}</table></div>{% endblock %}

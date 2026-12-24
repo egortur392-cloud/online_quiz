@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<h1>Історія результатів</h1><div class="table-wrap"><table><tr><th>Вікторина</th><th>Результат</th><th>Дата</th></tr>{% for a in attempts %}<tr><td><a href="{% url 'quiz_detail' a.quiz.pk %}">{{ a.quiz.title }}</a></td><td>{{ a.score }} / {{ a.total }}</td><td>{{ a.finished_at|date:"d.m.Y H:i" }}</td></tr>{% empty %}<tr><td colspan="3">Ти ще не проходив вікторин.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Онлайн-вікторина{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+    <a class="logo" href="{% url 'home' %}">Quiz<span>Zone</span></a>
+    <nav>
+        <a href="{% url 'home' %}">Головна</a>
+        <a href="{% url 'join_quiz' %}">Приєднатися</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'quiz_create' %}">Створити</a>
+            <a href="{% url 'history' %}">Мої результати</a>
+            <a href="{% url 'profile' %}">Профіль</a>
+            <form class="inline-form" action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="link-button">Вийти</button></form>
+        {% else %}
+            <a href="{% url 'login' %}">Увійти</a>
+            <a class="nav-cta" href="{% url 'register' %}">Реєстрація</a>
+        {% endif %}
+    </nav>
+</header>
+<main class="container">
+    {% if messages %}
+        {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+<footer>Онлайн-вікторина · Навчальний Django-проєкт</footer>
+</body>
+</html>

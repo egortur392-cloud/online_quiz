@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="play-card">
+<div class="play-top"><span>Запитання {{ question_number }} з {{ total_questions }}</span><span>Час: <b id="timer">{{ question.time_limit }}</b> сек.</span></div>
+<div class="progress"><div style="width:{{ question_number|floatformat:0 }}0%"></div></div>
+<h1>{{ question.text }}</h1>
+{% if question.image %}<img class="question-image" src="{{ question.image.url }}" alt="Ілюстрація до запитання">{% endif %}
+{% if question.video_url %}<p><a href="{{ question.video_url }}" target="_blank" rel="noopener">Переглянути відео до запитання</a></p>{% endif %}
+<form method="post" id="answer-form">{% csrf_token %}
+<input type="hidden" name="attempt_id" value="{{ attempt_id }}"><input type="hidden" name="question_id" value="{{ question.pk }}">
+{% for option in question.options.all %}<label class="option"><input type="radio" name="answer" value="{{ option.pk }}" required><span>{{ option.text }}</span></label>{% endfor %}
+<button class="button" id="answer-button">Відповісти</button>
+</form></div>
+<script>
+(() => {
+ let seconds = Number(document.getElementById("timer").textContent);
+ const timer = document.getElementById("timer");
+ const form = document.getElementById("answer-form");
+ const button = document.getElementById("answer-button");
+ const interval = setInterval(() => {
+   seconds -= 1; timer.textContent = Math.max(seconds, 0);
+   if (seconds <= 0) {
+     clearInterval(interval);
+     const selected = form.querySelector('input[name="answer"]:checked');
+     if (!selected) {
+       const hidden = document.createElement("input");
+       hidden.type = "hidden"; hidden.name = "answer"; hidden.value = "";
+       form.appendChild(hidden);
+     }
+     button.disabled = true; form.submit();
+   }
+ }, 1000);
+})();
+</script>
+{% endblock %}
